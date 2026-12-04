@@ -389,6 +389,13 @@ in
             timeout=30
         )
 
+    with subtest("nist-kex-algorithms"):
+        for kex in ("ecdh-sha2-nistp256", "ecdh-sha2-nistp384", "ecdh-sha2-nistp521"):
+            client.succeed(
+                f"ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -o KexAlgorithms={kex} -i privkey.snakeoil server true",
+                timeout=30,
+            )
+
     with subtest("localhost-only"):
         server_localhost_only.succeed("ss -nlt | grep '127.0.0.1:22'")
         server_localhost_only_lazy.succeed("ss -nlt | grep '127.0.0.1:22'")
